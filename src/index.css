@@ -1,0 +1,76 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@layer base {
+  html {
+    font-family: 'Cairo', sans-serif;
+  }
+}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-color: #ffffff !important;
+  }
+  /* Hide all interactive / editor chrome */
+  .print-hide {
+    display: none !important;
+  }
+  /* Reset #root and every ancestor wrapper so nothing clips the document */
+  #root,
+  .print-root,
+  .print-scroll {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+  /* The A4 sheet fills the printable area exactly, no transforms/shadows */
+  .print-document {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  /* Neutralize any leftover animation transforms that push content down */
+  .print-document * {
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  /* Keep the title bar centered over the body border during print */
+  .print-document .title-bar-center {
+    transform: translateX(-50%) !important;
+  }
+  /* Keep sections/tables/cards from splitting across pages */
+  .print-document table,
+  .print-document .break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
